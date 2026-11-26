@@ -1,17 +1,351 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>College Enquiry Assistant</title><link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>College Enquiry Chatbot</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<header class="navbar"><div class="logo">🎓 CollegeAssist</div><nav><a href="#home">Home</a><a href="#courses">Courses</a><a href="#notices">Notices</a><a href="#contact">Contact</a></nav><button onclick="openChat()">Ask Assistant</button></header>
-<main>
-<section class="hero" id="home"><div><p class="eyebrow">WELCOME TO COLLEGE ASSISTANT</p><h1>Your Smart College <span>Enquiry Assistant</span></h1><p class="lead">Find quick information about admissions, courses, fees, hostel, scholarships and examinations.</p><button onclick="openChat()">🤖 Start Chatting</button></div><div class="hero-card"><div class="bot-icon">🤖</div><h2>College Assistant</h2><p>Ask a question and explore college information.</p><p class="status">● Demo assistant</p></div></section>
-<section class="quick"><div class="heading"><p class="eyebrow">QUICK ENQUIRY</p><h2>What would you like to know?</h2></div><div class="quick-grid"><button onclick="askQuestion('Tell me about admissions')">🎓<span>Admissions</span></button><button onclick="askQuestion('What courses are available?')">📚<span>Courses</span></button><button onclick="askQuestion('Tell me about fees')">💰<span>Fees</span></button><button onclick="askQuestion('Is hostel available?')">🏠<span>Hostel</span></button><button onclick="askQuestion('Tell me about scholarships')">🎯<span>Scholarships</span></button><button onclick="askQuestion('Tell me about examinations')">📝<span>Examinations</span></button></div></section>
-<section class="chat-section" id="chat"><div class="chat-container"><div class="chat-header"><div><strong>🤖 College Assistant</strong><p class="status">● Demo mode</p></div><button class="clear" onclick="clearChat()">Clear chat</button></div><div class="messages" id="chatMessages" aria-live="polite"><div class="message bot">Hello! 👋 I'm your College Assistant demo. What would you like to know?</div></div><div class="suggestions"><button onclick="askQuestion('What courses are available?')">Courses</button><button onclick="askQuestion('What is the admission process?')">Admission</button><button onclick="askQuestion('What are the fees?')">Fees</button><button onclick="askQuestion('Is hostel available?')">Hostel</button></div><form id="chatForm"><input id="userInput" placeholder="Type your question..." autocomplete="off" aria-label="Your question"><button type="submit" aria-label="Send">➤</button></form></div></section>
-<section id="courses"><div class="heading"><p class="eyebrow">ACADEMIC PROGRAMS</p><h2>Popular Courses</h2></div><div class="courses"><article>💻<h3>B.Tech CSE</h3><p>Computer Science and Engineering</p></article><article>⚡<h3>B.Tech ECE</h3><p>Electronics and Communication Engineering</p></article><article>⚙️<h3>B.Tech ME</h3><p>Mechanical Engineering</p></article><article>🏗️<h3>B.Tech CE</h3><p>Civil Engineering</p></article></div><p class="note">Demo content only — replace with verified college information.</p></section>
-<section id="notices" class="notices"><div class="heading"><p class="eyebrow">COLLEGE UPDATES</p><h2>Latest Notices</h2></div><div class="notice">📢 <div><h3>Admission Updates</h3><p>Check the official college website for current admission details.</p></div></div><div class="notice">📅 <div><h3>Academic Calendar</h3><p>Refer to official college notices for academic dates.</p></div></div><div class="notice">📝 <div><h3>Examination Notice</h3><p>Check official announcements for examination updates.</p></div></div></section>
-<section class="contact" id="contact"><div><p class="eyebrow">CONTACT</p><h2>Need more information?</h2><p>Replace the sample details with your college's official contact information.</p></div><div><p>📧 college@example.com</p><p>📞 +91 XXXXX XXXXX</p><p>📍 College Campus, India</p></div></section>
-</main><footer><p>© 2026 CollegeAssist | College Enquiry Website</p><p>Built with HTML, CSS &amp; JavaScript</p></footer><script src="script.js"></script>
-</body></html>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            🎓 CollegeAssist
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#notices">Notices</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button class="nav-chat-btn" onclick="openChat()">
+            Ask AI
+        </button>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="small-title">WELCOME TO COLLEGE ASSISTANT</p>
+
+            <h1>
+                Your Smart College
+                <span>Enquiry Assistant</span>
+            </h1>
+
+            <p class="hero-description">
+                Get quick answers about admissions, courses, fees,
+                hostel, scholarships, examinations and more.
+            </p>
+
+            <button class="primary-btn" onclick="openChat()">
+                🤖 Start Chatting
+            </button>
+
+        </div>
+
+        <div class="hero-card">
+
+            <div class="bot-icon">
+                🤖
+            </div>
+
+            <h3>College AI Assistant</h3>
+
+            <p>
+                Ask your questions anytime and get instant
+                college-related information.
+            </p>
+
+            <div class="status">
+                <span></span> Assistant Online
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Quick Enquiry -->
+    <section class="quick-section">
+
+        <div class="section-heading">
+            <p>QUICK ENQUIRY</p>
+            <h2>What would you like to know?</h2>
+        </div>
+
+        <div class="quick-grid">
+
+            <button onclick="askQuestion('Tell me about admissions')">
+                🎓
+                <span>Admissions</span>
+            </button>
+
+            <button onclick="askQuestion('What courses are available?')">
+                📚
+                <span>Courses</span>
+            </button>
+
+            <button onclick="askQuestion('Tell me about fees')">
+                💰
+                <span>Fees</span>
+            </button>
+
+            <button onclick="askQuestion('Is hostel available?')">
+                🏠
+                <span>Hostel</span>
+            </button>
+
+            <button onclick="askQuestion('Tell me about scholarships')">
+                🎯
+                <span>Scholarships</span>
+            </button>
+
+            <button onclick="askQuestion('Tell me about examinations')">
+                📝
+                <span>Examinations</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Chatbot -->
+    <section class="chat-section" id="chat">
+
+        <div class="chat-container">
+
+            <div class="chat-header">
+
+                <div class="chat-profile">
+                    <div class="chat-avatar">🤖</div>
+
+                    <div>
+                        <h3>College Assistant</h3>
+
+                        <p>
+                            <span class="online-dot"></span>
+                            Online
+                        </p>
+                    </div>
+                </div>
+
+                <button onclick="clearChat()" class="clear-btn">
+                    Clear
+                </button>
+
+            </div>
+
+
+            <div class="chat-messages" id="chatMessages">
+
+                <div class="message bot-message">
+
+                    <div class="message-avatar">
+                        🤖
+                    </div>
+
+                    <div class="message-content">
+                        <p>
+                            Hello! 👋 I'm your College Assistant.
+                            How can I help you today?
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Quick Chat Buttons -->
+            <div class="chat-suggestions">
+
+                <button onclick="askQuestion('What courses are available?')">
+                    Courses
+                </button>
+
+                <button onclick="askQuestion('What is the admission process?')">
+                    Admission
+                </button>
+
+                <button onclick="askQuestion('What are the fees?')">
+                    Fees
+                </button>
+
+                <button onclick="askQuestion('Is hostel available?')">
+                    Hostel
+                </button>
+
+            </div>
+
+
+            <!-- Chat Input -->
+            <div class="chat-input-area">
+
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Type your question..."
+                    autocomplete="off"
+                >
+
+                <button onclick="sendMessage()" class="send-btn">
+                    ➤
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Courses -->
+    <section class="info-section" id="courses">
+
+        <div class="section-heading">
+            <p>ACADEMIC PROGRAMS</p>
+            <h2>Popular Courses</h2>
+        </div>
+
+        <div class="course-grid">
+
+            <div class="course-card">
+                <div>💻</div>
+                <h3>B.Tech CSE</h3>
+                <p>
+                    Computer Science and Engineering
+                </p>
+            </div>
+
+            <div class="course-card">
+                <div>⚡</div>
+                <h3>B.Tech ECE</h3>
+                <p>
+                    Electronics and Communication Engineering
+                </p>
+            </div>
+
+            <div class="course-card">
+                <div>⚙️</div>
+                <h3>B.Tech ME</h3>
+                <p>
+                    Mechanical Engineering
+                </p>
+            </div>
+
+            <div class="course-card">
+                <div>🏗️</div>
+                <h3>B.Tech CE</h3>
+                <p>
+                    Civil Engineering
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Notices -->
+    <section class="notices" id="notices">
+
+        <div class="section-heading">
+            <p>COLLEGE UPDATES</p>
+            <h2>Latest Notices</h2>
+        </div>
+
+        <div class="notice-container">
+
+            <div class="notice">
+                <span>📢</span>
+                <div>
+                    <h3>Admission Updates</h3>
+                    <p>
+                        Check the latest admission information.
+                    </p>
+                </div>
+            </div>
+
+            <div class="notice">
+                <span>📅</span>
+                <div>
+                    <h3>Academic Calendar</h3>
+                    <p>
+                        View upcoming academic events and dates.
+                    </p>
+                </div>
+            </div>
+
+            <div class="notice">
+                <span>📝</span>
+                <div>
+                    <h3>Examination Notice</h3>
+                    <p>
+                        Check examination-related announcements.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+
+        <div>
+            <p class="small-title">CONTACT</p>
+
+            <h2>
+                Need more information?
+            </h2>
+
+            <p>
+                Contact the college administration for
+                additional information.
+            </p>
+        </div>
+
+        <div class="contact-info">
+
+            <p>📧 college@example.com</p>
+            <p>📞 +91 XXXXX XXXXX</p>
+            <p>📍 College Campus, India</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 CollegeAssist | College Enquiry Chatbot
+        </p>
+
+        <p>
+            Built with HTML, CSS & JavaScript
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
